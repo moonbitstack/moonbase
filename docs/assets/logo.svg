@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>moonbase</title><path d="M6 19V11a5 5 0 0 1 5-5h8" fill="none" stroke="#2980b9" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 6h8a5 5 0 0 1 5 5v8" fill="none" stroke="#2980b9" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 45v8a5 5 0 0 1-5 5h-8" fill="none" stroke="#2980b9" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 58h-8a5 5 0 0 1-5-5v-8" fill="none" stroke="#2980b9" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.45" y="20" width="2.4" height="24" rx=".5" fill="#20638f"/><rect x="16.10" y="20" width="1.1" height="24" rx=".5" fill="#20638f"/><rect x="18.45" y="20" width="1.1" height="24" rx=".5" fill="#20638f"/><rect x="20.80" y="20" width="2.4" height="24" rx=".5" fill="#20638f"/><rect x="24.45" y="20" width="1.1" height="24" rx=".5" fill="#20638f"/><rect x="26.80" y="20" width="3.4" height="24" rx=".5" fill="#20638f"/><rect x="31.45" y="20" width="1.1" height="24" rx=".5" fill="#20638f"/><rect x="33.80" y="20" width="2.4" height="24" rx=".5" fill="#20638f"/><rect x="37.45" y="20" width="1.1" height="24" rx=".5" fill="#20638f"/><rect x="39.80" y="20" width="1.1" height="24" rx=".5" fill="#20638f"/><rect x="42.15" y="20" width="3.4" height="24" rx=".5" fill="#20638f"/><rect x="46.80" y="20" width="1.1" height="24" rx=".5" fill="#20638f"/><rect x="49.15" y="20" width="2.4" height="24" rx=".5" fill="#20638f"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>moonbase</title>
+  <style>
+    .mb-bg { fill: #f8fafc; stroke: #1e293b; }
+    .mb-bar { fill: #1e293b; }
+    @media (prefers-color-scheme: dark) {
+      .mb-bg { fill: #111827; stroke: #94a3b8; }
+      .mb-bar { fill: #f1f5f9; }
+    }
+  </style>
+  <rect class="mb-bg" x="4" y="4" width="56" height="56" rx="13" stroke-width="2.2"/>
+  <path d="M18 16h-5v32h5M46 16h5v32h-5" fill="none" stroke="#2563eb" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="mb-bar" x="21" y="21" width="3.5" height="22" rx="1.5"/>
+  <rect class="mb-bar" x="27" y="21" width="6" height="22" rx="1.5"/>
+  <rect x="35.5" y="21" width="3" height="22" rx="1.5" fill="#2563eb"/>
+  <rect class="mb-bar" x="40.5" y="21" width="2.8" height="22" rx="1.5"/>
+</svg>
