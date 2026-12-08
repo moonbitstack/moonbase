@@ -222,3 +222,25 @@ test "a long fingerprint is the plain encoding with colons" {
     assert_eq(@base16.decode_lossy(colons[:]), input)
   }
 }
+
+///|
+test "base16 integer codecs round-trip and reject invalid or overflowing text" {
+  assert_eq(@base16.encode_int(0UL), "0")
+  assert_eq(@base16.decode_int("0"), 0UL)
+  assert_eq(@base16.decode_int("0000"), 0UL)
+  for v in [0UL, 1UL, 15UL, 16UL, 0xdeadbeefUL, 0xffffffffffffffffUL] {
+    let lo = @base16.encode_int(v)
+    let up = @base16.encode_int(v, kind=Upper)
+    assert_eq(@base16.decode_int(lo), v)
+    assert_eq(@base16.decode_int(up), v)
+  }
+  assert_eq(@base16.encode_int(0xdeadbeefUL, kind=Upper), "DEADBEEF")
+  let over = try {
+    ignore(@base16.decode_int("10000000000000000"))
+    false
+  } catch {
+    @moonbase.Bad(at=16, ..) => true
+    _ => false
+  }
+  assert_true(over)
+}

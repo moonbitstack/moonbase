@@ -51,12 +51,14 @@ assert_eq(@base32.encode(data[:], kind=@base32.Crockford), "DNQPYVK2C5SPA")
 ## Decode text that came from somewhere else
 
 A body that arrived wrapped in line breaks — a PEM block, a key pasted out of a
-terminal — takes `whitespace=true`. It skips the four ASCII blanks and nothing else,
-so a typo still fails. `decode_lossy` is the blunt version: it skips every character
-outside the alphabet and never raises, which is what a `ab:cd:ef` fingerprint needs.
+terminal — takes `whitespace=true` on decode, or `wrap` and `crlf` on `base64.encode`.
+It skips the four ASCII blanks and nothing else, so a typo still fails. `decode_lossy`
+is the blunt version: it skips every character outside the alphabet and never raises,
+which is what a `ab:cd:ef` fingerprint needs.
 
 ```moonbit
 assert_eq(@base64.decode("bW9v\nbmJh\nc2U=", whitespace=true), b"moonbase")
+assert_eq(@base64.encode(b"moonbase"[:], wrap=4, crlf=false), "bW9v\nbmJh\nc2U=")
 assert_eq(@base16.decode_lossy("ab:cd:ef"), b"\xab\xcd\xef")
 ```
 
@@ -100,6 +102,8 @@ let data = b"moonbase"
 
 assert_eq(@base36.encode_int(123456789), "21i3v9")
 assert_eq(@base62.encode_int(123456789), "8M0kX")
+assert_eq(@base16.encode_int(255UL), "ff")
+assert_eq(@base64.decode_int(@base64.encode_int(255UL)), 255UL)
 assert_eq(@bech32.encode("moonbase", data[:]), "moonbase1d4hk7mnzv9ek2s84pra")
 assert_eq(@bech32.decode_words("moonbase1d4hk7mnzv9ek2s84pra").hrp, "moonbase")
 ```

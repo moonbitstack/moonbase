@@ -2,6 +2,7 @@
 package "moonbitstack/moonbase/base64"
 
 import {
+  "moonbitlang/core/bigint",
   "moonbitlang/core/debug",
   "moonbitstack/moonbase",
 }
@@ -11,13 +12,21 @@ pub fn decode(StringView, kind? : Kind, padding? : Bool, strict? : Bool, whitesp
 
 pub fn decode_any(StringView) -> Bytes raise @moonbase.Malformed
 
+pub fn decode_big(StringView, kind? : Kind) -> @bigint.BigInt raise @moonbase.Malformed
+
 pub fn decode_bytes(BytesView, kind? : Kind, padding? : Bool, strict? : Bool, whitespace? : Bool) -> Bytes raise @moonbase.Malformed
+
+pub fn decode_int(StringView, kind? : Kind) -> UInt64 raise @moonbase.Malformed
 
 pub fn decode_lossy(StringView, kind? : Kind) -> Bytes
 
-pub fn encode(BytesView, kind? : Kind, padding? : Bool) -> String
+pub fn encode(BytesView, kind? : Kind, padding? : Bool, wrap? : Int32, crlf? : Bool) -> String
 
-pub fn encode_bytes(BytesView, kind? : Kind, padding? : Bool) -> Bytes
+pub fn encode_big(@bigint.BigInt, kind? : Kind, padding? : Bool) -> String
+
+pub fn encode_bytes(BytesView, kind? : Kind, padding? : Bool, wrap? : Int32, crlf? : Bool) -> Bytes
+
+pub fn encode_int(UInt64, kind? : Kind, padding? : Bool) -> String
 
 pub fn sink(kind? : Kind, padding? : Bool) -> @moonbase.Sink
 

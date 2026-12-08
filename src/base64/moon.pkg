@@ -4,6 +4,7 @@
 // Six bits a character, four characters a group. The URL-safe alphabet differs
 // in two characters and in that nobody pads it.
 import {
+  "moonbitlang/core/bigint",
   "moonbitstack/moonbase",
   "moonbitstack/moonbase/internal",
 }
@@ -13,4 +14,5 @@ import {
 import {
   "moonbitlang/core/encoding/base64" @core64,
   "moonbitlang/core/bench",
+  "moonbitlang/core/bigint",
 } for "test"

@@ -354,3 +354,55 @@ test "a character after the padding is refused at its index" {
     assert_eq(blamed, 5)
   }
 }
+
+///|
+test "wrapping produces CRLF/LF lines without trailing breaks and round-trips" {
+  let raw = ascii("foobarbaz")
+  let unwrapped = @base64.encode(raw[:])
+  assert_eq(unwrapped.length(), 12)
+  assert_eq(@base64.encode(raw[:], wrap=4), "Zm9v\r\nYmFy\r\nYmF6")
+  assert_eq(@base64.encode(raw[:], wrap=4, crlf=false), "Zm9v\nYmFy\nYmF6")
+  assert_eq(@base64.encode(raw[:], wrap=12), unwrapped)
+  assert_eq(@base64.encode(b""[:], wrap=76), "")
+  let body = long_body(200)
+  let mime = @base64.encode(body[:], wrap=76)
+  assert_true(!mime.has_suffix("\r\n"))
+  assert_eq(@base64.decode(mime, whitespace=true), body)
+  let mime_bytes = @base64.encode_bytes(body[:], wrap=76)
+  assert_eq(@base64.decode_bytes(mime_bytes[:], whitespace=true), body)
+  let pem = @base64.encode(body[:], wrap=64, crlf=false)
+  assert_true(!pem.has_suffix("\n"))
+  assert_eq(@base64.decode(pem, whitespace=true), body)
+}
+
+///|
+test "base64 integer and BigInt codecs cover boundaries and overflow" {
+  for
+    v in [
+      0UL, 1UL, 255UL, 256UL, 65535UL, 1234567890123456789UL, 0xffffffffffffffffUL,
+    ] {
+    let s = @base64.encode_int(v)
+    assert_eq(@base64.decode_int(s), v)
+  }
+  assert_eq(@base64.encode_int(0UL), "AA")
+  let big_val = (@bigint.BigInt::from_int(1) << 120) +
+    @bigint.BigInt::from_int(42)
+  assert_eq(@base64.decode_big(@base64.encode_big(big_val)), big_val)
+  assert_eq(
+    @base64.decode_big(@base64.encode_big(@bigint.BigInt::from_int(0))),
+    @bigint.BigInt::from_int(0),
+  )
+  let nine_bytes = @base64.encode(
+    b"\x01\x00\x00\x00\x00\x00\x00\x00\x00"[:],
+    kind=Url,
+    padding=false,
+  )
+  let overflow = try {
+    ignore(@base64.decode_int(nine_bytes))
+    false
+  } catch {
+    @moonbase.Bad(..) => true
+    _ => false
+  }
+  assert_true(overflow)
+}

@@ -97,6 +97,51 @@ pub fn source(lossy~ : Bool = false) -> @moonbase.Source {
 }
 
 ///|
+/// Write an unsigned 64-bit integer in hexadecimal without leading zeros (`0UL`
+/// encodes as `"0"`).
+pub fn encode_int(value : UInt64, kind~ : Kind = Lower) -> String {
+  if value == 0UL {
+    return "0"
+  }
+  let table = digits(kind)
+  let hex : Array[Char] = []
+  let mut left = value
+  while left > 0UL {
+    hex.push(table[(left & 0x0fUL).to_int()])
+    left = left >> 4
+  }
+  let out = StringBuilder()
+  let mut i = hex.length() - 1
+  while i >= 0 {
+    out.write_char(hex[i])
+    i = i - 1
+  }
+  out.to_string()
+}
+
+///|
+/// Read an unsigned 64-bit integer in hexadecimal (case-insensitive).
+///
+/// Raises `Malformed::Truncated` on empty input or `Malformed::Bad` on non-hex
+/// characters or 64-bit unsigned overflow.
+pub fn decode_int(input : StringView) -> UInt64 raise @moonbase.Malformed {
+  if input.length() == 0 {
+    raise @moonbase.Truncated(at=0)
+  }
+  let mut acc = 0UL
+  let max_prefix = 0x0fffffffffffffffUL
+  for i in 0..<input.length() {
+    let code = input[i].to_int()
+    let digit = if code >= 0 && code < 128 { lookup[code] } else { -1 }
+    if digit < 0 || acc > max_prefix {
+      raise @moonbase.Bad(at=i, char=code.unsafe_to_char())
+    }
+    acc = (acc << 4) | digit.to_uint64()
+  }
+  acc
+}
+
+///|
 fn digits(kind : Kind) -> Array[Char] {
   match kind {
     Lower => lower

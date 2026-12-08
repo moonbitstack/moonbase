@@ -89,10 +89,12 @@ assert_eq(stray, "padding at 2")
 
 A body that arrived with its line breaks in it — an HTTP header split by a proxy, a
 key pasted out of a terminal — goes through `whitespace`. It skips the four ASCII
-blanks and nothing else, so a typo still fails:
+blanks and nothing else, so a typo still fails. To emit MIME (`76` columns, CRLF)
+or PEM (`64` columns, LF) lines directly, pass `wrap` and `crlf`:
 
 ```moonbit
 assert_eq(@base64.decode("bW9v\nbmJh\nc2U=", whitespace=true), data)
+assert_eq(@base64.encode(data[:], wrap=4, crlf=false), "bW9v\nbmJh\nc2U=")
 ```
 
 `decode_lossy` is the other end: it skips everything the alphabet does not hold,
@@ -150,12 +152,14 @@ Nothing changes at the interfaces: a body of any size is one call.
 
 ## Whole numbers
 
-base36, base58 and base62 add `encode_int` / `decode_int`, for values where leading
-zeros have no meaning.
+base16, base36, base58, base62 and base64 also add `encode_int` / `decode_int`, for
+values where leading zeros have no meaning (base64 defaults to `kind=Url, padding=false`).
 
 ```moonbit
 assert_eq(@base36.encode_int(123456789), "21i3v9")
 assert_eq(@base62.encode_int(123456789), "8M0kX")
+assert_eq(@base16.encode_int(255UL), "ff")
+assert_eq(@base64.decode_int(@base64.encode_int(255UL)), 255UL)
 assert_eq(@base36.decode_int("21i3v9"), 123456789UL)
 ```
 
