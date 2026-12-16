@@ -268,6 +268,10 @@ moon run src/examples/tour --target wasm-gc
 moon run src/examples/integration --target wasm-gc
 ```
 
+## Conformance
+
+`scripts/verify_formal.py` proves line-wrapping length exactness and 64-bit big-endian encode/decode bijection in Z3; `scripts/check_interop.py` cross-checks RFC 4648/bech32/base58/base85 against Python `base64` and Go `encoding/*`.
+
 ## Licence
 
 Apache-2.0.

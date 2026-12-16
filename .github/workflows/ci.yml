@@ -108,3 +108,17 @@ jobs:
       - name: the code in the docs compiles
         if: runner.os == 'Linux'
         run: python3 scripts/check_snippets.py
+
+  conformance:
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: formal Z3 invariants
+        run: |
+          python3 -m venv "$RUNNER_TEMP/moonbase-formal"
+          "$RUNNER_TEMP/moonbase-formal/bin/python" -m pip install --quiet z3-solver
+          "$RUNNER_TEMP/moonbase-formal/bin/python" scripts/verify_formal.py
