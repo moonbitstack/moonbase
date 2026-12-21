@@ -127,7 +127,7 @@ pub fn decode(
   padding? : Bool,
   strict~ : Bool = false,
   whitespace~ : Bool = false,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   @internal.unpack(
     input,
     6,
@@ -147,7 +147,7 @@ pub fn decode_bytes(
   padding? : Bool,
   strict~ : Bool = false,
   whitespace~ : Bool = false,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   @internal.unpack_bytes(
     input,
     6,
@@ -173,7 +173,7 @@ pub fn decode_lossy(input : StringView, kind~ : Kind = Std) -> Bytes {
 ///|
 /// Decode either alphabet at once, for input whose spelling is not known in
 /// advance: `-_` and `+/` are accepted together, since no encoding uses both.
-pub fn decode_any(input : StringView) -> Bytes raise @moonbase.Malformed {
+pub fn decode_any(input : StringView) -> Bytes raise @moonbase.Refused {
   @internal.unpack(input, 6, any_lookup, false)
 }
 
@@ -219,7 +219,7 @@ pub fn encode_int(
 pub fn decode_int(
   input : StringView,
   kind~ : Kind = Url,
-) -> UInt64 raise @moonbase.Malformed {
+) -> UInt64 raise @moonbase.Refused {
   if input.length() == 0 {
     raise @moonbase.Truncated(at=0)
   }
@@ -266,7 +266,7 @@ pub fn encode_big(
 pub fn decode_big(
   input : StringView,
   kind~ : Kind = Url,
-) -> @bigint.BigInt raise @moonbase.Malformed {
+) -> @bigint.BigInt raise @moonbase.Refused {
   if input.length() == 0 {
     raise @moonbase.Truncated(at=0)
   }

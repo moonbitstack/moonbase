@@ -19,7 +19,7 @@ pub struct Alphabet {
 ///
 /// Fails rather than aborts: an alphabet often comes from configuration, and a
 /// library has no business killing the program over a value it was handed.
-pub fn Alphabet::new(chars : String) -> Alphabet raise BadAlphabet {
+pub fn Alphabet::new(chars : String) -> Alphabet raise Refused {
   let digits = chars.to_array()
   let base = digits.length()
   if base < 2 {
@@ -56,7 +56,7 @@ pub fn Alphabet::of(chars : String) -> Alphabet {
 
 ///|
 /// What went wrong with an alphabet, in words, for the one place that aborts.
-fn spell(failure : BadAlphabet) -> String {
+fn spell(failure : Refused) -> String {
   match failure {
     NotAscii(at~, ..) =>
       "moonbase: alphabet character " + at.to_string() + " is not ASCII"
@@ -66,6 +66,7 @@ fn spell(failure : BadAlphabet) -> String {
       " repeats an earlier one"
     TooFew(count~) =>
       "moonbase: an alphabet needs two digits, got " + count.to_string()
+    _ => "moonbase: refused"
   }
 }
 
@@ -153,7 +154,7 @@ pub fn encode_bytes(input : BytesView, alphabet : Alphabet) -> Bytes {
 ///
 /// Fails at the first character outside the alphabet, naming where it was.
 /// Round-trips with [`encode`].
-pub fn decode(input : StringView, alphabet : Alphabet) -> Bytes raise Malformed {
+pub fn decode(input : StringView, alphabet : Alphabet) -> Bytes raise Refused {
   read(input, alphabet)
 }
 
@@ -162,7 +163,7 @@ pub fn decode(input : StringView, alphabet : Alphabet) -> Bytes raise Malformed 
 pub fn decode_bytes(
   input : BytesView,
   alphabet : Alphabet,
-) -> Bytes raise Malformed {
+) -> Bytes raise Refused {
   let text = StringBuilder()
   for i in 0..<input.length() {
     text.write_char(input[i].to_int().unsafe_to_char())
@@ -219,7 +220,7 @@ pub fn encode_int(value : UInt64, alphabet : Alphabet) -> String {
 pub fn decode_int(
   input : StringView,
   alphabet : Alphabet,
-) -> UInt64 raise Malformed {
+) -> UInt64 raise Refused {
   if input.length() == 0 {
     raise Truncated(at=0)
   }
@@ -237,7 +238,7 @@ pub fn decode_int(
 }
 
 ///|
-fn read(input : StringView, alphabet : Alphabet) -> Bytes raise Malformed {
+fn read(input : StringView, alphabet : Alphabet) -> Bytes raise Refused {
   let base = alphabet.base
   let zero = alphabet.digits[0]
   let mut zeros = 0

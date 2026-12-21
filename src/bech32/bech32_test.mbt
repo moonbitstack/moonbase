@@ -71,7 +71,7 @@ test "each variant rejects the other's strings, at the checksum" {
 /// gives. The index in every failure is the one the specification's own reference
 /// implementation would report.
 test "BIP 173's invalid bech32 strings fail for the reason it gives" {
-  let cases : Array[(String, @moonbase.Malformed)] = [
+  let cases : Array[(String, @moonbase.Refused)] = [
     ("\u{20}1nwldj5", Bad(at=0, char=' ')), // HRP character out of range
     ("\u{7f}1axkwrx", Bad(at=0, char='\u{7f}')), // HRP character out of range
     ("\u{80}1eym55h", Bad(at=0, char='\u{80}')), // HRP character out of range
@@ -100,7 +100,7 @@ test "BIP 173's invalid bech32 strings fail for the reason it gives" {
 
 ///|
 test "BIP 350's invalid bech32m strings fail for the reason it gives" {
-  let cases : Array[(String, @moonbase.Malformed)] = [
+  let cases : Array[(String, @moonbase.Refused)] = [
     ("\u{20}1xj0phk", Bad(at=0, char=' ')),
     ("\u{7f}1g6xzxy", Bad(at=0, char='\u{7f}')),
     ("\u{80}1vctc34", Bad(at=0, char='\u{80}')),

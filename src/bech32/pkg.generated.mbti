@@ -7,21 +7,21 @@ import {
 }
 
 // Values
-pub fn bytes_of(BytesView) -> Bytes raise @moonbase.Malformed
+pub fn bytes_of(BytesView) -> Bytes raise @moonbase.Refused
 
-pub fn decode(StringView, kind? : Kind) -> Decoded raise @moonbase.Malformed
+pub fn decode(StringView, kind? : Kind) -> Decoded raise @moonbase.Refused
 
-pub fn decode_bytes(BytesView, kind? : Kind) -> Decoded raise @moonbase.Malformed
+pub fn decode_bytes(BytesView, kind? : Kind) -> Decoded raise @moonbase.Refused
 
 pub fn decode_lossy(StringView, kind? : Kind) -> Decoded?
 
-pub fn decode_words(StringView, kind? : Kind) -> Words raise @moonbase.Malformed
+pub fn decode_words(StringView, kind? : Kind) -> Words raise @moonbase.Refused
 
-pub fn encode(StringView, BytesView, kind? : Kind) -> String raise @moonbase.Malformed
+pub fn encode(StringView, BytesView, kind? : Kind) -> String raise @moonbase.Refused
 
-pub fn encode_bytes(StringView, BytesView, kind? : Kind) -> Bytes raise @moonbase.Malformed
+pub fn encode_bytes(StringView, BytesView, kind? : Kind) -> Bytes raise @moonbase.Refused
 
-pub fn encode_words(StringView, BytesView, kind? : Kind) -> String raise @moonbase.Malformed
+pub fn encode_words(StringView, BytesView, kind? : Kind) -> String raise @moonbase.Refused
 
 pub fn words_of(BytesView) -> Bytes
 

@@ -25,7 +25,7 @@ pub fn encode_bytes(input : BytesView) -> Bytes {
 pub fn decode(
   input : StringView,
   whitespace~ : Bool = false,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   @internal.unpack(input, 1, lookup, false, whitespace~)
 }
 
@@ -34,7 +34,7 @@ pub fn decode(
 pub fn decode_bytes(
   input : BytesView,
   whitespace~ : Bool = false,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   @internal.unpack_bytes(input, 1, lookup, false, whitespace~)
 }
 

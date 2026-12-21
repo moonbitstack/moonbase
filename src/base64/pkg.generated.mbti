@@ -8,15 +8,15 @@ import {
 }
 
 // Values
-pub fn decode(StringView, kind? : Kind, padding? : Bool, strict? : Bool, whitespace? : Bool) -> Bytes raise @moonbase.Malformed
+pub fn decode(StringView, kind? : Kind, padding? : Bool, strict? : Bool, whitespace? : Bool) -> Bytes raise @moonbase.Refused
 
-pub fn decode_any(StringView) -> Bytes raise @moonbase.Malformed
+pub fn decode_any(StringView) -> Bytes raise @moonbase.Refused
 
-pub fn decode_big(StringView, kind? : Kind) -> @bigint.BigInt raise @moonbase.Malformed
+pub fn decode_big(StringView, kind? : Kind) -> @bigint.BigInt raise @moonbase.Refused
 
-pub fn decode_bytes(BytesView, kind? : Kind, padding? : Bool, strict? : Bool, whitespace? : Bool) -> Bytes raise @moonbase.Malformed
+pub fn decode_bytes(BytesView, kind? : Kind, padding? : Bool, strict? : Bool, whitespace? : Bool) -> Bytes raise @moonbase.Refused
 
-pub fn decode_int(StringView, kind? : Kind) -> UInt64 raise @moonbase.Malformed
+pub fn decode_int(StringView, kind? : Kind) -> UInt64 raise @moonbase.Refused
 
 pub fn decode_lossy(StringView, kind? : Kind) -> Bytes
 

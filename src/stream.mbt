@@ -154,7 +154,7 @@ pub fn Source::new(bits : Int32, lookup : Array[Int32], lossy : Bool) -> Source 
 /// Feed the next chunk of text. Fails at the first character that is not in the
 /// alphabet, naming the index it has in the whole input rather than in the
 /// chunk.
-pub fn Source::write(self : Source, input : StringView) -> Unit raise Malformed {
+pub fn Source::write(self : Source, input : StringView) -> Unit raise Refused {
   for i in 0..<input.length() {
     let code = input[i].to_int()
     let at = self.seen
@@ -198,7 +198,7 @@ pub fn Source::drain(self : Source) -> Bytes {
 /// Fails if the input ends in the middle of a group — a whole character that
 /// cannot become a byte — with the same [`Truncated`](#Truncated) the one-shot
 /// decoder raises.
-pub fn Source::finish(self : Source) -> Bytes raise Malformed {
+pub fn Source::finish(self : Source) -> Bytes raise Refused {
   if self.taken * self.bits % 8 >= self.bits {
     raise Truncated(at=self.seen)
   }

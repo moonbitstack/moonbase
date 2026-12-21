@@ -76,7 +76,7 @@ DERIVED_SUFFIXES = ("::equal", "::not_equal", "::to_repr")
 KNOWN_TYPES = {
     "Bytes", "BytesView", "String", "StringView", "Int", "Int32", "UInt", "UInt64",
     "Char", "Bool", "Unit", "Array", "Map", "Option", "Result", "Alphabet",
-    "Kind", "Malformed", "BadAlphabet", "Repr", "Debug", "Eq",
+    "Kind", "Refused", "Repr", "Debug", "Eq",
 }
 
 

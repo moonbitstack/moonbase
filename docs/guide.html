@@ -72,7 +72,7 @@ import {
 @base64.encode(data[:], kind=@base64.Url, padding=false)      <span class="cmt">// "bW9vbmJhc2U"</span></code></pre></div>
         <div class="output">bW9vbmJhc2U=
 bW9vbmJhc2U</div>
-        <p>To go back, <code>decode</code> returns the bytes and raises <code>Malformed</code> on bad
+        <p>To go back, <code>decode</code> returns the bytes and raises <code>Refused</code> on bad
         input.</p>
         <div class="example"><pre><code>@base64.decode("bW9vbmJhc2U=")   <span class="cmt">// b"moonbase"</span></code></pre></div>
         <div class="output">b"moonbase"</div>
@@ -206,7 +206,7 @@ moonbase</div>
 )
 @moonbase.encode(b"moonbase"[:], crockford)  <span class="cmt">// "6TVVFDSH62WV5"</span></code></pre></div>
         <div class="output">6TVVFDSH62WV5</div>
-        <p><code>Alphabet::new</code> raises <code>BadAlphabet</code> on a wrong alphabet — a repeated
+        <p><code>Alphabet::new</code> raises <code>Refused</code> on a wrong alphabet — a repeated
         character, a non-ASCII character, or fewer than two digits — because that usually comes
         from configuration. <code>Alphabet::of</code> is the same thing for a literal in your own
         source, and aborts instead.</p>

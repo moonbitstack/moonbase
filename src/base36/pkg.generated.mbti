@@ -11,11 +11,11 @@ pub let alphabet : @moonbase.Alphabet
 
 pub let alphabet_upper : @moonbase.Alphabet
 
-pub fn decode(StringView, kind? : Kind) -> Bytes raise @moonbase.Malformed
+pub fn decode(StringView, kind? : Kind) -> Bytes raise @moonbase.Refused
 
-pub fn decode_bytes(BytesView, kind? : Kind) -> Bytes raise @moonbase.Malformed
+pub fn decode_bytes(BytesView, kind? : Kind) -> Bytes raise @moonbase.Refused
 
-pub fn decode_int(StringView, kind? : Kind) -> UInt64 raise @moonbase.Malformed
+pub fn decode_int(StringView, kind? : Kind) -> UInt64 raise @moonbase.Refused
 
 pub fn decode_lossy(StringView, kind? : Kind) -> Bytes
 

@@ -53,8 +53,8 @@ import {
 |:--|:--|:--|
 | `encode` | `(BytesView, …) -> String` | the ordinary case |
 | `encode_bytes` | `(BytesView, …) -> Bytes` | wire formats that hold bytes — an HTTP header, a gRPC metadata value — with no round trip through `String` |
-| `decode` | `(StringView, …) -> Bytes raise Malformed` | input you want checked |
-| `decode_bytes` | `(BytesView, …) -> Bytes raise Malformed` | the same, for callers who never had a string |
+| `decode` | `(StringView, …) -> Bytes raise Refused` | input you want checked |
+| `decode_bytes` | `(BytesView, …) -> Bytes raise Refused` | the same, for callers who never had a string |
 | `decode_lossy` | `(StringView, …) -> Bytes` | a PEM body full of newlines, a fingerprint full of colons |
 
 Variants are a named argument, not another function name:
@@ -184,6 +184,9 @@ let failure = try {
   @moonbase.Truncated(at~)       => "truncated at " + at.to_string()
   @moonbase.Padding(at~)         => "padding at " + at.to_string()
   @moonbase.Checksum(at~)        => "checksum at " + at.to_string()
+  @moonbase.NotAscii(at~, char~) => "non-ascii " + char.to_string() + " at " + at.to_string()
+  @moonbase.Repeated(at~, char~) => "repeated " + char.to_string() + " at " + at.to_string()
+  @moonbase.TooFew(count~)       => "too few: " + count.to_string()
 }
 assert_eq(failure, "bad * at 2")
 ```

@@ -75,7 +75,7 @@ pub fn encode_bytes(input : BytesView, kind~ : Kind = Bitcoin) -> Bytes {
 pub fn decode(
   input : StringView,
   kind~ : Kind = Bitcoin,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   @moonbase.decode(input, pick(kind))
 }
 
@@ -84,7 +84,7 @@ pub fn decode(
 pub fn decode_bytes(
   input : BytesView,
   kind~ : Kind = Bitcoin,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   @moonbase.decode_bytes(input, pick(kind))
 }
 
@@ -106,7 +106,7 @@ pub fn encode_int(value : UInt64, kind~ : Kind = Bitcoin) -> String {
 pub fn decode_int(
   input : StringView,
   kind~ : Kind = Bitcoin,
-) -> UInt64 raise @moonbase.Malformed {
+) -> UInt64 raise @moonbase.Refused {
   @moonbase.decode_int(input, pick(kind))
 }
 
@@ -121,7 +121,7 @@ pub fn encode_big(value : @bigint.BigInt, kind~ : Kind = Bitcoin) -> String {
 pub fn decode_big(
   input : StringView,
   kind~ : Kind = Bitcoin,
-) -> @bigint.BigInt raise @moonbase.Malformed {
+) -> @bigint.BigInt raise @moonbase.Refused {
   @moonbase.decode_big(input, pick(kind))
 }
 
@@ -154,7 +154,7 @@ pub fn encode_check(input : BytesView, kind~ : Kind = Bitcoin) -> String {
 pub fn decode_check(
   input : StringView,
   kind~ : Kind = Bitcoin,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   let all = @moonbase.decode(input, pick(kind))
   let n = all.length()
   if n < 4 {

@@ -98,7 +98,7 @@ pub fn unpack(
   padding? : Bool,
   strict~ : Bool = false,
   whitespace~ : Bool = false,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   unpack_from(
     input,
     bits,
@@ -122,7 +122,7 @@ pub fn unpack_scalar(
   padding? : Bool,
   strict~ : Bool = false,
   whitespace~ : Bool = false,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   unpack_from(
     input,
     bits,
@@ -148,7 +148,7 @@ fn unpack_from(
   strict~ : Bool = false,
   whitespace~ : Bool = false,
   wide~ : Bool,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   // One allocation, sized by the widest the input could decode to, instead of a
   // growable array: this loop writes a byte whenever the accumulator fills, and
   // growing for that turned out to be a fifth of what the whole decode cost.
@@ -285,7 +285,7 @@ pub fn unpack_bytes(
   padding? : Bool,
   strict~ : Bool = false,
   whitespace~ : Bool = false,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   // The bytes become code units one for one, so the UTF-16 buffer can be written
   // straight instead of growing a string a character at a time. A byte above 0x7F
   // stays a code unit of its own value — still valid UTF-16 — and the character

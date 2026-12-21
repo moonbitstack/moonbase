@@ -65,7 +65,7 @@ fn answer_of(
 fn encode(
   codec : StringView,
   raw : BytesView,
-) -> String raise @moonbase.Malformed {
+) -> String raise @moonbase.Refused {
   match codec {
     "base2" => @base2.encode(raw)
     "base8" => @base8.encode(raw)
@@ -101,7 +101,7 @@ fn encode(
 fn decode(
   codec : StringView,
   text : StringView,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   match codec {
     "base2" => @base2.decode(text)
     "base8" => @base8.decode(text)

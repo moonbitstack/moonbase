@@ -29,13 +29,13 @@ pub fn encode_bytes(input : BytesView) -> Bytes {
 ///|
 /// Decode back to bytes. Fails at the first character outside the alphabet,
 /// naming where it was.
-pub fn decode(input : StringView) -> Bytes raise @moonbase.Malformed {
+pub fn decode(input : StringView) -> Bytes raise @moonbase.Refused {
   @moonbase.decode(input, alphabet)
 }
 
 ///|
 /// Decode from ASCII bytes, for callers who never had a string.
-pub fn decode_bytes(input : BytesView) -> Bytes raise @moonbase.Malformed {
+pub fn decode_bytes(input : BytesView) -> Bytes raise @moonbase.Refused {
   @moonbase.decode_bytes(input, alphabet)
 }
 
@@ -54,6 +54,6 @@ pub fn encode_int(value : UInt64) -> String {
 
 ///|
 /// Read a whole number in this base.
-pub fn decode_int(input : StringView) -> UInt64 raise @moonbase.Malformed {
+pub fn decode_int(input : StringView) -> UInt64 raise @moonbase.Refused {
   @moonbase.decode_int(input, alphabet)
 }

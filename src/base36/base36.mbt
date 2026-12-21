@@ -60,7 +60,7 @@ pub fn encode_bytes(input : BytesView, kind~ : Kind = Lower) -> Bytes {
 pub fn decode(
   input : StringView,
   kind~ : Kind = Lower,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   @moonbase.decode(input, pick(kind))
 }
 
@@ -69,7 +69,7 @@ pub fn decode(
 pub fn decode_bytes(
   input : BytesView,
   kind~ : Kind = Lower,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   @moonbase.decode_bytes(input, pick(kind))
 }
 
@@ -91,6 +91,6 @@ pub fn encode_int(value : UInt64, kind~ : Kind = Lower) -> String {
 pub fn decode_int(
   input : StringView,
   kind~ : Kind = Lower,
-) -> UInt64 raise @moonbase.Malformed {
+) -> UInt64 raise @moonbase.Refused {
   @moonbase.decode_int(input, pick(kind))
 }

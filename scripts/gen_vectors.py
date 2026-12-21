@@ -506,12 +506,12 @@ fn assert_true(condition : Bool) -> Unit raise {
 }
 
 ///|
-fn bad(at~ : Int32, char~ : Char) -> @moonbase.Malformed {
+fn bad(at~ : Int32, char~ : Char) -> @moonbase.Refused {
   @moonbase.Bad(at~, char~)
 }
 
 ///|
-fn truncated(at~ : Int32) -> @moonbase.Malformed {
+fn truncated(at~ : Int32) -> @moonbase.Refused {
   @moonbase.Truncated(at~)
 }
 '''

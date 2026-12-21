@@ -65,7 +65,7 @@ pub fn decode(
   padding? : Bool,
   strict~ : Bool = false,
   whitespace~ : Bool = false,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   @internal.unpack(
     input,
     5,
@@ -85,7 +85,7 @@ pub fn decode_bytes(
   padding? : Bool,
   strict~ : Bool = false,
   whitespace~ : Bool = false,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   @internal.unpack_bytes(
     input,
     5,

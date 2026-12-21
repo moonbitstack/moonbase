@@ -26,7 +26,7 @@ import {
 ## Encode bytes and read them back
 
 `encode` returns a `String`; `encode_bytes` returns the ASCII bytes, which is what an
-HTTP header or a gRPC metadata value actually holds. `decode` raises `Malformed` with
+HTTP header or a gRPC metadata value actually holds. `decode` raises `Refused` with
 the index it broke at, rather than returning `None`.
 
 ```moonbit
@@ -143,5 +143,5 @@ assert_eq(@multibase.decode("zKJfFLz7PRba"), b"moonbase")
 - `encode` and `decode` take the whole body, whatever its size — there is nothing to gain
   from chunking it by hand. `sink()` and `source()` are for a transport that hands you
   pieces, not for size.
-- A `Malformed` carries `at` (the index), and `char` for `Bad`. The index is the
+- A `Refused` carries `at` (the index), and `char` for `Bad`. The index is the
   position in the whole input, even after chunks have been fed to a `source()`.

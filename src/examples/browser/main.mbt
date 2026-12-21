@@ -1,16 +1,19 @@
 ///|
 /// What a refusal says, for the page to print.
-fn message(e : @moonbase.Malformed) -> String {
+fn message(e : @moonbase.Refused) -> String {
   match e {
     Bad(at~, char~) => "'\{char}' at \{at} is refused"
     Truncated(at~) => "the input stops early, at \{at}"
     Padding(at~) => "the padding at \{at} is wrong"
     Checksum(at~) => "the checksum at \{at} does not match"
+    NotAscii(at~, char~) => "alphabet char '\{char}' at \{at} is not ASCII"
+    Repeated(at~, char~) => "alphabet char '\{char}' at \{at} repeats"
+    TooFew(count~) => "alphabet needs at least two digits, got \{count}"
   }
 }
 
 ///|
-fn result(run : () -> String raise @moonbase.Malformed) -> String {
+fn result(run : () -> String raise @moonbase.Refused) -> String {
   let json : Json = { "ok": true, "value": Json::string(run()) } catch {
     e => { "ok": false, "error": Json::string(message(e)) }
   }
@@ -19,7 +22,7 @@ fn result(run : () -> String raise @moonbase.Malformed) -> String {
 
 ///|
 /// What each package's own `encode` writes for `kind`, the showcase's choices.
-fn encoded(kind : String, b : Bytes) -> String raise @moonbase.Malformed {
+fn encoded(kind : String, b : Bytes) -> String raise @moonbase.Refused {
   match kind {
     "base2" => @base2.encode(b)
     "base8" => @base8.encode(b)
@@ -61,7 +64,7 @@ pub fn bech32(hrp : String, text : String) -> String {
 pub fn rows(text : String) -> String {
   let b = @utf8.encode(text)
   let hrp = "moonbase"
-  let line = (label : String, run : () -> String raise @moonbase.Malformed) => {
+  let line = (label : String, run : () -> String raise @moonbase.Refused) => {
     let value = run() catch { e => "— " + message(e) }
     Json::array([Json::string(label), Json::string(value)])
   }

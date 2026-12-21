@@ -38,7 +38,7 @@ pub fn encode_bytes(input : BytesView) -> Bytes {
 /// character short of a group, and at a three-digit group that is larger than
 /// 65535 — RFC 9285 §6 requires that last one, because `GGW` would otherwise
 /// decode to a number that does not fit in the two bytes it claims.
-pub fn decode(input : StringView) -> Bytes raise @moonbase.Malformed {
+pub fn decode(input : StringView) -> Bytes raise @moonbase.Refused {
   let out : Array[Byte] = []
   let n = input.length()
   let mut i = 0
@@ -70,7 +70,7 @@ pub fn decode(input : StringView) -> Bytes raise @moonbase.Malformed {
 
 ///|
 /// Decode from ASCII bytes, for callers who never had a string.
-pub fn decode_bytes(input : BytesView) -> Bytes raise @moonbase.Malformed {
+pub fn decode_bytes(input : BytesView) -> Bytes raise @moonbase.Refused {
   decode(@internal.text_of(input))
 }
 
@@ -94,10 +94,7 @@ pub fn decode_lossy(input : StringView) -> Bytes {
 
 ///|
 /// The digit value of the character at `at`, or a failure naming where.
-fn read_digit(
-  input : StringView,
-  at : Int32,
-) -> Int32 raise @moonbase.Malformed {
+fn read_digit(input : StringView, at : Int32) -> Int32 raise @moonbase.Refused {
   let code = input[at].to_int()
   let value = if code >= 0 && code < 128 { lookup[code] } else { -1 }
   if value < 0 {
@@ -194,7 +191,7 @@ pub fn Source::new() -> Source {
 pub fn Source::write(
   self : Source,
   input : StringView,
-) -> Unit raise @moonbase.Malformed {
+) -> Unit raise @moonbase.Refused {
   for i in 0..<input.length() {
     let at = self.seen
     self.seen = self.seen + 1
@@ -233,7 +230,7 @@ pub fn Source::drain(self : Source) -> Bytes {
 ///
 /// Two characters left over are one byte; one character left over is a failure,
 /// the same [`Truncated`](#Truncated) the one-shot decoder raises.
-pub fn Source::finish(self : Source) -> Bytes raise @moonbase.Malformed {
+pub fn Source::finish(self : Source) -> Bytes raise @moonbase.Refused {
   let rest = self.pending.length()
   if rest == 1 {
     raise Truncated(at=self.start)

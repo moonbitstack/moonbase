@@ -207,7 +207,7 @@ pub fn encode_bytes(input : BytesView, base~ : Base = Base58Btc) -> Bytes {
 /// The failure positions count from the start of the whole string, prefix
 /// included, so an error index can be used to point at the input the caller
 /// actually has.
-pub fn decode(input : StringView) -> Bytes raise @moonbase.Malformed {
+pub fn decode(input : StringView) -> Bytes raise @moonbase.Refused {
   let chars = input.to_array()
   if chars.length() == 0 {
     raise Truncated(at=0)
@@ -236,7 +236,7 @@ pub fn decode(input : StringView) -> Bytes raise @moonbase.Malformed {
 
 ///|
 /// Decode from ASCII bytes, for callers who never had a string.
-pub fn decode_bytes(input : BytesView) -> Bytes raise @moonbase.Malformed {
+pub fn decode_bytes(input : BytesView) -> Bytes raise @moonbase.Refused {
   decode(@internal.text_of(input))
 }
 
@@ -273,7 +273,7 @@ pub fn detect(input : StringView) -> Base? {
 fn decode_body(
   input : StringView,
   base : Base,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   match base {
     Base2 => @base2.decode(input)
     Base8 => @base8.decode(input)
@@ -312,7 +312,7 @@ fn emoji_encode(input : BytesView) -> String {
 /// The reverse. `chars[0]` is the prefix, so the failure index is already the one
 /// it has in the whole string — counted in characters rather than in UTF-16 code
 /// units, which differ for every emoji outside the basic plane.
-fn emoji_decode(chars : Array[Char]) -> Bytes raise @moonbase.Malformed {
+fn emoji_decode(chars : Array[Char]) -> Bytes raise @moonbase.Refused {
   let out : Array[Byte] = []
   for i in 1..<chars.length() {
     let mut found = -1
@@ -331,12 +331,15 @@ fn emoji_decode(chars : Array[Char]) -> Bytes raise @moonbase.Malformed {
 
 ///|
 /// Move a failure found in the body up by one, to count from the prefix.
-fn shift(failure : @moonbase.Malformed) -> @moonbase.Malformed {
+fn shift(failure : @moonbase.Refused) -> @moonbase.Refused {
   match failure {
     Bad(at~, char~) => Bad(at=at + 1, char~)
     Truncated(at~) => Truncated(at=at + 1)
     Padding(at~) => Padding(at=at + 1)
     Checksum(at~) => Checksum(at=at + 1)
+    NotAscii(at~, char~) => NotAscii(at=at + 1, char~)
+    Repeated(at~, char~) => Repeated(at=at + 1, char~)
+    TooFew(count~) => TooFew(count~)
   }
 }
 

@@ -74,7 +74,7 @@ pub fn encode(
   hrp : StringView,
   input : BytesView,
   kind~ : Kind = Bech32,
-) -> String raise @moonbase.Malformed {
+) -> String raise @moonbase.Refused {
   encode_words(hrp, words_of(input), kind~)
 }
 
@@ -84,7 +84,7 @@ pub fn encode_bytes(
   hrp : StringView,
   input : BytesView,
   kind~ : Kind = Bech32,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   @internal.ascii(encode(hrp, input, kind~))
 }
 
@@ -95,7 +95,7 @@ pub fn encode_words(
   hrp : StringView,
   words : BytesView,
   kind~ : Kind = Bech32,
-) -> String raise @moonbase.Malformed {
+) -> String raise @moonbase.Refused {
   let prefix = check_hrp(hrp)
   let data : Array[Byte] = []
   for i in 0..<words.length() {
@@ -137,7 +137,7 @@ pub fn encode_words(
 pub fn decode(
   input : StringView,
   kind~ : Kind = Bech32,
-) -> Decoded raise @moonbase.Malformed {
+) -> Decoded raise @moonbase.Refused {
   let parts = decode_words(input, kind~)
   { hrp: parts.hrp, data: bytes_of(parts.words[:]), }
 }
@@ -147,7 +147,7 @@ pub fn decode(
 pub fn decode_bytes(
   input : BytesView,
   kind~ : Kind = Bech32,
-) -> Decoded raise @moonbase.Malformed {
+) -> Decoded raise @moonbase.Refused {
   decode(@internal.text_of(input), kind~)
 }
 
@@ -181,7 +181,7 @@ pub fn decode_lossy(input : StringView, kind~ : Kind = Bech32) -> Decoded? {
 pub fn decode_words(
   input : StringView,
   kind~ : Kind = Bech32,
-) -> Words raise @moonbase.Malformed {
+) -> Words raise @moonbase.Refused {
   let n = input.length()
   if n > 90 {
     raise Bad(at=90, char=input[90].unsafe_to_char())
@@ -285,7 +285,7 @@ pub fn words_of(input : BytesView) -> Bytes {
 /// The leftover bits of the last partial byte must be fewer than five and all
 /// zero: a decoder that ignores them accepts four different strings for one
 /// payload, which is a malleability bug rather than a convenience.
-pub fn bytes_of(words : BytesView) -> Bytes raise @moonbase.Malformed {
+pub fn bytes_of(words : BytesView) -> Bytes raise @moonbase.Refused {
   let out : Array[Byte] = []
   let mut acc = 0
   let mut held = 0
@@ -376,7 +376,7 @@ fn polymod(values : Array[Int32]) -> Int32 {
 /// The character range is BIP 173's: printable US-ASCII, one to eighty-three
 /// characters. Below 33 the string could not be written on a line; at 127 it is
 /// the character that deletes the one before it.
-fn check_hrp(hrp : StringView) -> String raise @moonbase.Malformed {
+fn check_hrp(hrp : StringView) -> String raise @moonbase.Refused {
   if hrp.length() == 0 {
     raise Truncated(at=0)
   }

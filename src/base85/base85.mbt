@@ -37,7 +37,7 @@ pub extend Kind with Debug::{to_repr}
 pub fn encode(
   input : BytesView,
   kind~ : Kind = Ascii85,
-) -> String raise @moonbase.Malformed {
+) -> String raise @moonbase.Refused {
   match kind {
     Ipv6 => address_encode(input)
     Z85 => {
@@ -56,7 +56,7 @@ pub fn encode(
 pub fn encode_bytes(
   input : BytesView,
   kind~ : Kind = Ascii85,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   @internal.ascii(encode(input, kind~))
 }
 
@@ -73,7 +73,7 @@ pub fn encode_bytes(
 pub fn decode(
   input : StringView,
   kind~ : Kind = Ascii85,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   match kind {
     Ipv6 => address_decode(input)
     Z85 => groups(input, z85_lookup, false)
@@ -87,7 +87,7 @@ pub fn decode(
 pub fn decode_bytes(
   input : BytesView,
   kind~ : Kind = Ascii85,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   decode(@internal.text_of(input), kind~)
 }
 
@@ -127,7 +127,7 @@ pub fn decode_lossy(input : StringView, kind~ : Kind = Ascii85) -> Bytes {
 /// RFC 1924 puts a whole address in one number, so its digits are the
 /// positional encoder's — with the leading-zero rule taken back out, because the
 /// all-zero address is `0`, not sixteen zero digits.
-fn address_encode(input : BytesView) -> String raise @moonbase.Malformed {
+fn address_encode(input : BytesView) -> String raise @moonbase.Refused {
   if input.length() != 16 {
     raise Truncated(at=input.length())
   }
@@ -145,7 +145,7 @@ fn address_encode(input : BytesView) -> String raise @moonbase.Malformed {
 /// The reverse, which always gives sixteen bytes: an address has a width even
 /// when its number does not. A number too large for 128 bits is a failure at
 /// its first digit, not a wrapped address.
-fn address_decode(input : StringView) -> Bytes raise @moonbase.Malformed {
+fn address_decode(input : StringView) -> Bytes raise @moonbase.Refused {
   if input.length() == 0 {
     raise Truncated(at=0)
   }
@@ -225,7 +225,7 @@ fn groups(
   input : StringView,
   table : Array[Int32],
   tails : Bool,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   let out : Array[Byte] = []
   let n = input.length()
   let mut i = 0
@@ -276,7 +276,7 @@ fn groups(
 fn ascii85_decode(
   input : StringView,
   lossy : Bool,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   let n = input.length()
   let mut from = 0
   let mut to = n
@@ -430,7 +430,7 @@ pub fn Sink::drain(self : Sink) -> String {
 ///|
 /// Close the sink: write the trailing short group, or, for `Ipv6`, encode the
 /// whole payload now that there is one.
-pub fn Sink::finish(self : Sink) -> String raise @moonbase.Malformed {
+pub fn Sink::finish(self : Sink) -> String raise @moonbase.Refused {
   if self.kind == Ipv6 {
     self.out.write_string(address_encode(Bytes::from_array(self.whole)[:]))
     self.whole.clear()
@@ -485,7 +485,7 @@ pub fn Source::new(kind : Kind) -> Source {
 pub fn Source::write(
   self : Source,
   input : StringView,
-) -> Unit raise @moonbase.Malformed {
+) -> Unit raise @moonbase.Refused {
   if self.kind == Ipv6 {
     self.whole.write_string(input.to_owned())
     self.seen = self.seen + input.length()
@@ -546,7 +546,7 @@ pub fn Source::drain(self : Source) -> Bytes {
 
 ///|
 /// Close the source and return every byte that has not been drained.
-pub fn Source::finish(self : Source) -> Bytes raise @moonbase.Malformed {
+pub fn Source::finish(self : Source) -> Bytes raise @moonbase.Refused {
   if self.kind == Ipv6 {
     let text = self.whole.to_string()
     let bytes = address_decode(text)

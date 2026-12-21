@@ -40,7 +40,7 @@ pub fn encode_big(value : @bigint.BigInt, alphabet : Alphabet) -> String {
 pub fn decode_big(
   input : StringView,
   alphabet : Alphabet,
-) -> @bigint.BigInt raise Malformed {
+) -> @bigint.BigInt raise Refused {
   if input.length() == 0 {
     raise Truncated(at=0)
   }

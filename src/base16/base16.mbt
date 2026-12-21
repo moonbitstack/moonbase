@@ -58,7 +58,7 @@ pub fn encode_colons(input : BytesView, kind~ : Kind = Lower) -> String {
 pub fn decode(
   input : StringView,
   whitespace~ : Bool = false,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   @internal.unpack(input, 4, lookup, false, whitespace~)
 }
 
@@ -67,7 +67,7 @@ pub fn decode(
 pub fn decode_bytes(
   input : BytesView,
   whitespace~ : Bool = false,
-) -> Bytes raise @moonbase.Malformed {
+) -> Bytes raise @moonbase.Refused {
   @internal.unpack_bytes(input, 4, lookup, false, whitespace~)
 }
 
@@ -122,9 +122,9 @@ pub fn encode_int(value : UInt64, kind~ : Kind = Lower) -> String {
 ///|
 /// Read an unsigned 64-bit integer in hexadecimal (case-insensitive).
 ///
-/// Raises `Malformed::Truncated` on empty input or `Malformed::Bad` on non-hex
+/// Raises `Refused::Truncated` on empty input or `Refused::Bad` on non-hex
 /// characters or 64-bit unsigned overflow.
-pub fn decode_int(input : StringView) -> UInt64 raise @moonbase.Malformed {
+pub fn decode_int(input : StringView) -> UInt64 raise @moonbase.Refused {
   if input.length() == 0 {
     raise @moonbase.Truncated(at=0)
   }

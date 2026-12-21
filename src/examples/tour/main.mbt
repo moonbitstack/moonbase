@@ -97,6 +97,11 @@ fn main raise {
         Truncated(at~) => println("truncated at " + at.to_string())
         Padding(at~) => println("misplaced padding at " + at.to_string())
         Checksum(at~) => println("bad checksum at " + at.to_string())
+        NotAscii(at~, char~) =>
+          println("non-ascii " + char.to_string() + " at " + at.to_string())
+        Repeated(at~, char~) =>
+          println("repeated " + char.to_string() + " at " + at.to_string())
+        TooFew(count~) => println("too few digits: " + count.to_string())
       }
   } noraise {
     _ => println("decoded")
