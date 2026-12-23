@@ -1,6 +1,6 @@
 name = "moonbitstack/moonbase"
 
-version = "0.6.0"
+version = "0.7.0"
 
 readme = "README.md"
 
@@ -48,7 +48,8 @@ keywords = [
   "jwt",
   "qrcode",
   "encoding",
-  "moonbit",
+  "data-encoding",
+  "base64-rs",
 ]
 
 description = "Every base encoding, one shape: base2 through base85, bech32 and multibase for MoonBit."

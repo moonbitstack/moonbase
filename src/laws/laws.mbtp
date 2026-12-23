@@ -1,0 +1,3 @@
+predicate non_negative(n : Int) {
+  n >= 0
+}

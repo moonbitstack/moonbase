@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonbase/laws"
+
+// Values
+pub fn base32_block_len(Int32) -> Int32
+
+pub fn base64_block_len(Int32) -> Int32
+
+pub fn hex_encoded_len(Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
