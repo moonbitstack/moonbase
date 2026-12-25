@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonbase/base85"
 
 import {
@@ -35,17 +35,13 @@ pub fn Kind::equal(Self, Self) -> Bool
 pub fn Kind::not_equal(Self, Self) -> Bool
 pub fn Kind::to_repr(Self) -> @debug.Repr
 
-pub struct Sink {
-  // private fields
-}
+type Sink
 pub fn Sink::drain(Self) -> String
 pub fn Sink::finish(Self) -> String raise @moonbase.Refused
 pub fn Sink::new(Kind) -> Self
 pub fn Sink::write(Self, BytesView) -> Unit
 
-pub struct Source {
-  // private fields
-}
+type Source
 pub fn Source::drain(Self) -> Bytes
 pub fn Source::finish(Self) -> Bytes raise @moonbase.Refused
 pub fn Source::new(Kind) -> Self

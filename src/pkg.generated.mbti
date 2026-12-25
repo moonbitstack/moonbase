@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonbase"
 
 import {
@@ -52,17 +52,13 @@ pub fn Alphabet::new(String) -> Self raise Refused
 pub fn Alphabet::of(String) -> Self
 pub fn Alphabet::value_of(Self, Char) -> Int32?
 
-pub struct Sink {
-  // private fields
-}
+type Sink
 pub fn Sink::drain(Self) -> String
 pub fn Sink::finish(Self) -> String
 pub fn Sink::new(Int32, Array[Char], Bool) -> Self
 pub fn Sink::write(Self, BytesView) -> Unit
 
-pub struct Source {
-  // private fields
-}
+type Source
 pub fn Source::drain(Self) -> Bytes
 pub fn Source::finish(Self) -> Bytes raise Refused
 pub fn Source::new(Int32, Array[Int32], Bool) -> Self

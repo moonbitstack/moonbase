@@ -121,6 +121,106 @@ pub fn encode_bytes(
 /// every character that is not a digit. Unlike [`decode_lossy`](#decode_lossy)
 /// it does not throw the rest of the input away at the first thing it does not
 /// recognise.
+fn fast_decode_b64(
+  n : Int32,
+  code_at : (Int32) -> Int32,
+  table : Array[Int32],
+  padding : Bool?,
+  strict : Bool,
+) -> Bytes? {
+  if n == 0 {
+    return Some(b"")
+  }
+  let mut pad = 0
+  if code_at(n - 1) == 61 {
+    pad = 1
+    if n >= 2 && code_at(n - 2) == 61 {
+      pad = 2
+    }
+  }
+  match padding {
+    Some(true) => if n % 4 != 0 { return None }
+    Some(false) => if pad > 0 { return None }
+    None => ()
+  }
+  let data_len = n - pad
+  if pad > 0 {
+    if strict && n % 4 != 0 {
+      return None
+    }
+    if (data_len + pad) % 4 != 0 {
+      return None
+    }
+  }
+  let full = data_len / 4
+  let rem = data_len % 4
+  if rem == 1 {
+    return None
+  }
+  let out_len = full * 3 + (if rem == 2 { 1 } else if rem == 3 { 2 } else { 0 })
+  let out = Array::make(out_len, b'\x00')
+  let mut i = 0
+  let mut o = 0
+  let full_end = full * 4
+  while i < full_end {
+    let c0 = code_at(i)
+    let c1 = code_at(i + 1)
+    let c2 = code_at(i + 2)
+    let c3 = code_at(i + 3)
+    if (c0 | c1 | c2 | c3) >= 128 {
+      return None
+    }
+    let v0 = table[c0]
+    let v1 = table[c1]
+    let v2 = table[c2]
+    let v3 = table[c3]
+    if (v0 | v1 | v2 | v3) < 0 {
+      return None
+    }
+    out[o] = ((v0 << 2) | (v1 >> 4)).to_byte()
+    out[o + 1] = (((v1 & 0x0f) << 4) | (v2 >> 2)).to_byte()
+    out[o + 2] = (((v2 & 0x03) << 6) | v3).to_byte()
+    i = i + 4
+    o = o + 3
+  }
+  if rem == 2 {
+    let c0 = code_at(i)
+    let c1 = code_at(i + 1)
+    if (c0 | c1) >= 128 {
+      return None
+    }
+    let v0 = table[c0]
+    let v1 = table[c1]
+    if (v0 | v1) < 0 {
+      return None
+    }
+    if strict && (v1 & 0x0f) != 0 {
+      return None
+    }
+    out[o] = ((v0 << 2) | (v1 >> 4)).to_byte()
+  } else if rem == 3 {
+    let c0 = code_at(i)
+    let c1 = code_at(i + 1)
+    let c2 = code_at(i + 2)
+    if (c0 | c1 | c2) >= 128 {
+      return None
+    }
+    let v0 = table[c0]
+    let v1 = table[c1]
+    let v2 = table[c2]
+    if (v0 | v1 | v2) < 0 {
+      return None
+    }
+    if strict && (v2 & 0x03) != 0 {
+      return None
+    }
+    out[o] = ((v0 << 2) | (v1 >> 4)).to_byte()
+    out[o + 1] = (((v1 & 0x0f) << 4) | (v2 >> 2)).to_byte()
+  }
+  Some(Bytes::from_array(out))
+}
+
+///|
 pub fn decode(
   input : StringView,
   kind~ : Kind = Std,
@@ -128,15 +228,21 @@ pub fn decode(
   strict~ : Bool = false,
   whitespace~ : Bool = false,
 ) -> Bytes raise @moonbase.Refused {
-  @internal.unpack(
-    input,
-    6,
-    lookup(kind),
-    false,
-    padding?,
-    strict~,
-    whitespace~,
-  )
+  let table = lookup(kind)
+  if !whitespace {
+    match
+      fast_decode_b64(
+        input.length(),
+        fn(i) { input[i].to_int() },
+        table,
+        padding,
+        strict,
+      ) {
+      Some(bytes) => return bytes
+      None => ()
+    }
+  }
+  @internal.unpack(input, 6, table, false, padding?, strict~, whitespace~)
 }
 
 ///|
@@ -148,15 +254,21 @@ pub fn decode_bytes(
   strict~ : Bool = false,
   whitespace~ : Bool = false,
 ) -> Bytes raise @moonbase.Refused {
-  @internal.unpack_bytes(
-    input,
-    6,
-    lookup(kind),
-    false,
-    padding?,
-    strict~,
-    whitespace~,
-  )
+  let table = lookup(kind)
+  if !whitespace {
+    match
+      fast_decode_b64(
+        input.length(),
+        fn(i) { input[i].to_int() },
+        table,
+        padding,
+        strict,
+      ) {
+      Some(bytes) => return bytes
+      None => ()
+    }
+  }
+  @internal.unpack_bytes(input, 6, table, false, padding?, strict~, whitespace~)
 }
 
 ///|

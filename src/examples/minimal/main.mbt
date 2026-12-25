@@ -11,6 +11,6 @@ fn main {
   try @base64.decode(text) catch {
     _ => println("failed")
   } noraise {
-    bytes => println(bytes.to_string())
+    bytes => println(Show::to_string(bytes))
   }
 }

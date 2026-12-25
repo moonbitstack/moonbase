@@ -23,13 +23,28 @@ pub extend Kind with Debug::{to_repr}
 /// Each byte becomes exactly two characters, so a leading `0x00` stays `"00"`
 /// — unlike a big-integer conversion, which drops leading zeros.
 pub fn encode(input : BytesView, kind~ : Kind = Lower) -> String {
-  @internal.pack(input, 4, digits(kind), false)
+  let table = digits(kind)
+  let out = StringBuilder(capacity=input.length() * 2)
+  for i in 0..<input.length() {
+    let byte = input[i].to_int()
+    out.write_char(table[byte >> 4])
+    out.write_char(table[byte & 0x0f])
+  }
+  out.to_string()
 }
 
 ///|
 /// The same encoding, as the ASCII bytes it would be written with.
 pub fn encode_bytes(input : BytesView, kind~ : Kind = Lower) -> Bytes {
-  @internal.pack_bytes(input, 4, digits(kind), false)
+  let table = byte_digits(kind)
+  let n = input.length()
+  let out = Array::make(n * 2, b'\x00')
+  for i in 0..<n {
+    let byte = input[i].to_int()
+    out[i * 2] = table[byte >> 4]
+    out[i * 2 + 1] = table[byte & 0x0f]
+  }
+  Bytes::from_array(out)
 }
 
 ///|
@@ -150,10 +165,24 @@ fn digits(kind : Kind) -> Array[Char] {
 }
 
 ///|
+fn byte_digits(kind : Kind) -> Array[Byte] {
+  match kind {
+    Lower => lower_bytes
+    Upper => upper_bytes
+  }
+}
+
+///|
 let lower : Array[Char] = "0123456789abcdef".to_array()
 
 ///|
 let upper : Array[Char] = "0123456789ABCDEF".to_array()
+
+///|
+let lower_bytes : Array[Byte] = b"0123456789abcdef".to_array()
+
+///|
+let upper_bytes : Array[Byte] = b"0123456789ABCDEF".to_array()
 
 ///|
 let lookup : Array[Int32] = @internal.lookup_of_both(

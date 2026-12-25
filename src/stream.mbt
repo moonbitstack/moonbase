@@ -29,14 +29,14 @@
 /// payload had arrived, which is what [`encode`](#encode) already waits for. A
 /// face that only ever emitted at `finish` would add a name, not a capability,
 /// so those four take a whole value through `encode_big` / `decode_big`.
-pub struct Sink {
-  priv digits : Array[Char]
-  priv bits : Int32
-  priv pad : Bool
-  priv mut buffer : Int32
-  priv mut held : Int32
-  priv mut count : Int32
-  priv out : StringBuilder
+struct Sink {
+  digits : Array[Char]
+  bits : Int32
+  pad : Bool
+  mut buffer : Int32
+  mut held : Int32
+  mut count : Int32
+  out : StringBuilder
 }
 
 ///|
@@ -119,16 +119,16 @@ pub fn Sink::finish(self : Sink) -> String {
 /// keeps the bits it cannot yet turn into a byte; and because it remembers how
 /// many characters it has seen, a failure found in the third chunk still names
 /// the index it would have had if the whole input had arrived at once.
-pub struct Source {
-  priv lookup : Array[Int32]
-  priv bits : Int32
-  priv lossy : Bool
-  priv mut buffer : Int32
-  priv mut held : Int32
-  priv mut taken : Int32
-  priv mut seen : Int32
-  priv mut padding : Bool
-  priv out : Array[Byte]
+struct Source {
+  lookup : Array[Int32]
+  bits : Int32
+  lossy : Bool
+  mut buffer : Int32
+  mut held : Int32
+  mut taken : Int32
+  mut seen : Int32
+  mut padding : Bool
+  out : Array[Byte]
 }
 
 ///|

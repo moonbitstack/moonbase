@@ -374,11 +374,11 @@ fn is_blank(code : Int32) -> Bool {
 /// A streaming encoder: four bytes are written as five characters, so up to
 /// three bytes wait for the next chunk. `kind=Ipv6` reads its input as one
 /// number and therefore buffers the whole payload.
-pub struct Sink {
-  priv kind : Kind
-  priv pending : Array[Byte]
-  priv whole : Array[Byte]
-  priv out : StringBuilder
+struct Sink {
+  kind : Kind
+  pending : Array[Byte]
+  whole : Array[Byte]
+  out : StringBuilder
 }
 
 ///|
@@ -464,13 +464,13 @@ pub fn Sink::finish(self : Sink) -> String raise @moonbase.Refused {
 /// `~>` is only a marker if the input stops there, and until then it could be
 /// anything. A caller holding a wrapped stream strips the two markers itself, or
 /// hands the whole body to [`decode`](#decode), which reads both ends.
-pub struct Source {
-  priv kind : Kind
-  priv pending : Array[Int32]
-  priv whole : StringBuilder
-  priv mut head : Char
-  priv mut seen : Int32
-  priv out : Array[Byte]
+struct Source {
+  kind : Kind
+  pending : Array[Int32]
+  whole : StringBuilder
+  mut head : Char
+  mut seen : Int32
+  out : Array[Byte]
 }
 
 ///|

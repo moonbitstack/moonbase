@@ -109,9 +109,9 @@ fn read_digit(input : StringView, at : Int32) -> Int32 raise @moonbase.Refused {
 /// A chunk may end on an odd byte; that byte waits for the next chunk rather
 /// than being encoded early, so the output is the same as feeding the whole
 /// payload at once.
-pub struct Sink {
-  priv mut odd : Int32
-  priv out : StringBuilder
+struct Sink {
+  mut odd : Int32
+  out : StringBuilder
 }
 
 ///|
@@ -170,12 +170,12 @@ pub fn Sink::finish(self : Sink) -> String {
 ///
 /// Three characters are one group, so up to two wait for the next chunk. The
 /// index in a failure is the one it has in the whole input, not in the chunk.
-pub struct Source {
-  priv pending : Array[Int32]
-  priv mut start : Int32
-  priv mut head : Char
-  priv mut seen : Int32
-  priv out : Array[Byte]
+struct Source {
+  pending : Array[Int32]
+  mut start : Int32
+  mut head : Char
+  mut seen : Int32
+  out : Array[Byte]
 }
 
 ///|
