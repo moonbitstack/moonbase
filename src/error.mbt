@@ -30,3 +30,19 @@ pub extend Refused with Eq::{equal, not_equal}
 
 ///|
 pub extend Refused with Debug::{to_repr}
+
+///|
+pub impl Show for Refused with fn output(self, logger) {
+  match self {
+    Bad(at~, char~) =>
+      logger.write_string("Refused::Bad(at=\{at}, char=\{char})")
+    Truncated(at~) => logger.write_string("Refused::Truncated(at=\{at})")
+    Padding(at~) => logger.write_string("Refused::Padding(at=\{at})")
+    Checksum(at~) => logger.write_string("Refused::Checksum(at=\{at})")
+    NotAscii(at~, char~) =>
+      logger.write_string("Refused::NotAscii(at=\{at}, char=\{char})")
+    Repeated(at~, char~) =>
+      logger.write_string("Refused::Repeated(at=\{at}, char=\{char})")
+    TooFew(count~) => logger.write_string("Refused::TooFew(count=\{count})")
+  }
+}

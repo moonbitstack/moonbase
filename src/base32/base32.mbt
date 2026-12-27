@@ -28,7 +28,11 @@ pub fn encode(
   input : BytesView,
   kind~ : Kind = Std,
   padding~ : Bool = true,
+  ct~ : Bool = false,
 ) -> String {
+  if ct && (kind == Std || kind == Hex) {
+    return @ct.base32_encode(input, hex=kind == Hex, padding~)
+  }
   @internal.pack(input, 5, digits(kind), padding && pads(kind))
 }
 
@@ -38,7 +42,11 @@ pub fn encode_bytes(
   input : BytesView,
   kind~ : Kind = Std,
   padding~ : Bool = true,
+  ct~ : Bool = false,
 ) -> Bytes {
+  if ct && (kind == Std || kind == Hex) {
+    return @ct.base32_encode_bytes(input, hex=kind == Hex, padding~)
+  }
   @internal.pack_bytes(input, 5, digits(kind), padding && pads(kind))
 }
 
@@ -65,7 +73,11 @@ pub fn decode(
   padding? : Bool,
   strict~ : Bool = false,
   whitespace~ : Bool = false,
+  ct~ : Bool = false,
 ) -> Bytes raise @moonbase.Refused {
+  if ct && !whitespace && (kind == Std || kind == Hex) {
+    return @ct.base32_decode(input, hex=kind == Hex, padding?, strict~)
+  }
   @internal.unpack(
     input,
     5,
@@ -85,7 +97,11 @@ pub fn decode_bytes(
   padding? : Bool,
   strict~ : Bool = false,
   whitespace~ : Bool = false,
+  ct~ : Bool = false,
 ) -> Bytes raise @moonbase.Refused {
+  if ct && !whitespace && (kind == Std || kind == Hex) {
+    return @ct.base32_decode_bytes(input, hex=kind == Hex, padding?, strict~)
+  }
   @internal.unpack_bytes(
     input,
     5,

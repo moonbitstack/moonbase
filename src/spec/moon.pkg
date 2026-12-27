@@ -1,0 +1,7 @@
+// Declarative custom bit-block encoding builder inspired by Rust data-encoding.
+// Supports arbitrary 1..6 bit alphabets, padding, ignore sets, character
+// translation, line wrapping, trailing-bit checking, and Preset < Options < Flat
+// configuration merging without adding external module dependencies.
+import {
+  "moonbitstack/moonbase",
+}

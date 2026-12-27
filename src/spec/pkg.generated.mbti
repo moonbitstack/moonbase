@@ -1,0 +1,81 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonbase/spec"
+
+import {
+  "moonbitstack/moonbase",
+}
+
+// Values
+pub fn base32() -> Encoding raise @moonbase.Refused
+
+pub fn base32hex() -> Encoding raise @moonbase.Refused
+
+pub fn base64() -> Encoding raise @moonbase.Refused
+
+pub fn base64_nopad() -> Encoding raise @moonbase.Refused
+
+pub fn base64url() -> Encoding raise @moonbase.Refused
+
+pub fn base64url_nopad() -> Encoding raise @moonbase.Refused
+
+pub fn crockford() -> Encoding raise @moonbase.Refused
+
+pub fn hexlower() -> Encoding raise @moonbase.Refused
+
+pub fn hexupper() -> Encoding raise @moonbase.Refused
+
+// Errors
+
+// Types and methods
+pub struct Encoding {
+  bits : Int32
+  symbols_text : String
+  digits : Array[Char]
+  lookup : Array[Int32]
+  pad : Char?
+  ignore_mask : Array[Bool]
+  wrap_width : Int32?
+  wrap_sep : String
+  check_trailing : Bool
+  block_chars : Int32
+}
+pub fn Encoding::bits(Self) -> Int32
+pub fn Encoding::decode(Self, StringView) -> Bytes raise @moonbase.Refused
+pub fn Encoding::decode_bytes(Self, BytesView) -> Bytes raise @moonbase.Refused
+pub fn Encoding::decode_lossy(Self, StringView) -> Bytes
+pub fn Encoding::encode(Self, BytesView) -> String
+pub fn Encoding::encode_bytes(Self, BytesView) -> Bytes
+pub fn Encoding::symbols(Self) -> String
+
+pub(all) struct Options {
+  padding : Char?
+  ignore : String
+  translate : (String, String)
+  wrap_width : Int32?
+  wrap_sep : String
+  check_trailing_bits : Bool
+}
+pub fn Options::default() -> Self
+pub fn Options::merge(Self, Self) -> Self
+
+pub struct Spec {
+  symbols : String
+  padding : Char?
+  ignore : String
+  translate : (String, String)
+  wrap_width : Int32?
+  wrap_sep : String
+  check_trailing_bits : Bool
+}
+pub fn Spec::check_trailing_bits(Self, Bool) -> Self
+pub fn Spec::encoding(Self) -> Encoding raise @moonbase.Refused
+pub fn Spec::ignore(Self, String) -> Self
+pub fn Spec::new(String) -> Self
+pub fn Spec::padding(Self, Char?) -> Self
+pub fn Spec::translate(Self, String, String) -> Self
+pub fn Spec::with_options(Self, Options) -> Self
+pub fn Spec::wrap(Self, Int32, sep? : String) -> Self
+
+// Type aliases
+
+// Traits

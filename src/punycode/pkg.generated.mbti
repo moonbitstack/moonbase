@@ -1,0 +1,23 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonbase/punycode"
+
+import {
+  "moonbitstack/moonbase",
+}
+
+// Values
+pub fn decode(StringView) -> String raise @moonbase.Refused
+
+pub fn decode_label(StringView) -> String raise @moonbase.Refused
+
+pub fn encode(StringView) -> String raise @moonbase.Refused
+
+pub fn encode_label(StringView) -> String raise @moonbase.Refused
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

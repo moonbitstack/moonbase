@@ -16,3 +16,7 @@ import {
 // carry for the same reason.
 
 warnings = "-29"
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/simd" ],
+)

@@ -11,5 +11,6 @@
 // with digits, the other orders its alphabet by how often a letter is used.
 import {
   "moonbitstack/moonbase",
+  "moonbitstack/moonbase/ct",
   "moonbitstack/moonbase/internal",
 }

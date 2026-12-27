@@ -1,0 +1,4 @@
+// RFC 3492 Punycode (Bootstring) encoding for internationalized domain labels.
+import {
+  "moonbitstack/moonbase",
+}

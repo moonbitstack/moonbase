@@ -7,17 +7,17 @@ import {
 }
 
 // Values
-pub fn decode(StringView, whitespace? : Bool) -> Bytes raise @moonbase.Refused
+pub fn decode(StringView, whitespace? : Bool, ct? : Bool) -> Bytes raise @moonbase.Refused
 
-pub fn decode_bytes(BytesView, whitespace? : Bool) -> Bytes raise @moonbase.Refused
+pub fn decode_bytes(BytesView, whitespace? : Bool, ct? : Bool) -> Bytes raise @moonbase.Refused
 
 pub fn decode_int(StringView) -> UInt64 raise @moonbase.Refused
 
 pub fn decode_lossy(StringView) -> Bytes
 
-pub fn encode(BytesView, kind? : Kind) -> String
+pub fn encode(BytesView, kind? : Kind, ct? : Bool) -> String
 
-pub fn encode_bytes(BytesView, kind? : Kind) -> Bytes
+pub fn encode_bytes(BytesView, kind? : Kind, ct? : Bool) -> Bytes
 
 pub fn encode_colons(BytesView, kind? : Kind) -> String
 

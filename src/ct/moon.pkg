@@ -1,0 +1,6 @@
+// Constant-time, branch-free, table-free codecs for secrets, keys, and tokens.
+// Uses pure arithmetic range masks so memory access patterns never depend on
+// input byte values (libsodium / base64ct style).
+import {
+  "moonbitstack/moonbase",
+}

@@ -1,0 +1,39 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonbase/ct"
+
+import {
+  "moonbitstack/moonbase",
+}
+
+// Values
+pub fn base32_decode(StringView, hex? : Bool, padding? : Bool, strict? : Bool) -> Bytes raise @moonbase.Refused
+
+pub fn base32_decode_bytes(BytesView, hex? : Bool, padding? : Bool, strict? : Bool) -> Bytes raise @moonbase.Refused
+
+pub fn base32_encode(BytesView, hex? : Bool, padding? : Bool) -> String
+
+pub fn base32_encode_bytes(BytesView, hex? : Bool, padding? : Bool) -> Bytes
+
+pub fn base64_decode(StringView, url? : Bool, padding? : Bool, strict? : Bool) -> Bytes raise @moonbase.Refused
+
+pub fn base64_decode_bytes(BytesView, url? : Bool, padding? : Bool, strict? : Bool) -> Bytes raise @moonbase.Refused
+
+pub fn base64_encode(BytesView, url? : Bool, padding? : Bool) -> String
+
+pub fn base64_encode_bytes(BytesView, url? : Bool, padding? : Bool) -> Bytes
+
+pub fn hex_decode(StringView) -> Bytes raise @moonbase.Refused
+
+pub fn hex_decode_bytes(BytesView) -> Bytes raise @moonbase.Refused
+
+pub fn hex_encode(BytesView, upper? : Bool) -> String
+
+pub fn hex_encode_bytes(BytesView, upper? : Bool) -> Bytes
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

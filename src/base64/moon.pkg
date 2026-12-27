@@ -6,6 +6,7 @@
 import {
   "moonbitlang/core/bigint",
   "moonbitstack/moonbase",
+  "moonbitstack/moonbase/ct",
   "moonbitstack/moonbase/internal",
 }
 

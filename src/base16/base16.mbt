@@ -22,7 +22,14 @@ pub extend Kind with Debug::{to_repr}
 ///
 /// Each byte becomes exactly two characters, so a leading `0x00` stays `"00"`
 /// — unlike a big-integer conversion, which drops leading zeros.
-pub fn encode(input : BytesView, kind~ : Kind = Lower) -> String {
+pub fn encode(
+  input : BytesView,
+  kind~ : Kind = Lower,
+  ct~ : Bool = false,
+) -> String {
+  if ct {
+    return @ct.hex_encode(input, upper=kind == Upper)
+  }
   let table = digits(kind)
   let out = StringBuilder(capacity=input.length() * 2)
   for i in 0..<input.length() {
@@ -35,7 +42,14 @@ pub fn encode(input : BytesView, kind~ : Kind = Lower) -> String {
 
 ///|
 /// The same encoding, as the ASCII bytes it would be written with.
-pub fn encode_bytes(input : BytesView, kind~ : Kind = Lower) -> Bytes {
+pub fn encode_bytes(
+  input : BytesView,
+  kind~ : Kind = Lower,
+  ct~ : Bool = false,
+) -> Bytes {
+  if ct {
+    return @ct.hex_encode_bytes(input, upper=kind == Upper)
+  }
   let table = byte_digits(kind)
   let n = input.length()
   let out = Array::make(n * 2, b'\x00')
@@ -73,7 +87,11 @@ pub fn encode_colons(input : BytesView, kind~ : Kind = Lower) -> String {
 pub fn decode(
   input : StringView,
   whitespace~ : Bool = false,
+  ct~ : Bool = false,
 ) -> Bytes raise @moonbase.Refused {
+  if ct && !whitespace {
+    return @ct.hex_decode(input)
+  }
   @internal.unpack(input, 4, lookup, false, whitespace~)
 }
 
@@ -82,7 +100,11 @@ pub fn decode(
 pub fn decode_bytes(
   input : BytesView,
   whitespace~ : Bool = false,
+  ct~ : Bool = false,
 ) -> Bytes raise @moonbase.Refused {
+  if ct && !whitespace {
+    return @ct.hex_decode_bytes(input)
+  }
   @internal.unpack_bytes(input, 4, lookup, false, whitespace~)
 }
 

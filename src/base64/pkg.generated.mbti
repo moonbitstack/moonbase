@@ -8,23 +8,23 @@ import {
 }
 
 // Values
-pub fn decode(StringView, kind? : Kind, padding? : Bool, strict? : Bool, whitespace? : Bool) -> Bytes raise @moonbase.Refused
+pub fn decode(StringView, kind? : Kind, padding? : Bool, strict? : Bool, whitespace? : Bool, ct? : Bool) -> Bytes raise @moonbase.Refused
 
 pub fn decode_any(StringView) -> Bytes raise @moonbase.Refused
 
 pub fn decode_big(StringView, kind? : Kind) -> @bigint.BigInt raise @moonbase.Refused
 
-pub fn decode_bytes(BytesView, kind? : Kind, padding? : Bool, strict? : Bool, whitespace? : Bool) -> Bytes raise @moonbase.Refused
+pub fn decode_bytes(BytesView, kind? : Kind, padding? : Bool, strict? : Bool, whitespace? : Bool, ct? : Bool) -> Bytes raise @moonbase.Refused
 
 pub fn decode_int(StringView, kind? : Kind) -> UInt64 raise @moonbase.Refused
 
 pub fn decode_lossy(StringView, kind? : Kind) -> Bytes
 
-pub fn encode(BytesView, kind? : Kind, padding? : Bool, wrap? : Int32, crlf? : Bool) -> String
+pub fn encode(BytesView, kind? : Kind, padding? : Bool, wrap? : Int32, crlf? : Bool, ct? : Bool) -> String
 
 pub fn encode_big(@bigint.BigInt, kind? : Kind, padding? : Bool) -> String
 
-pub fn encode_bytes(BytesView, kind? : Kind, padding? : Bool, wrap? : Int32, crlf? : Bool) -> Bytes
+pub fn encode_bytes(BytesView, kind? : Kind, padding? : Bool, wrap? : Int32, crlf? : Bool, ct? : Bool) -> Bytes
 
 pub fn encode_int(UInt64, kind? : Kind, padding? : Bool) -> String
 
